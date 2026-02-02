@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-50 text-slate-800 antialiased font-sans;
+    @apply dark:bg-slate-900 dark:text-slate-100;
+  }
+  input, select, textarea, button {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500;
+    @apply dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100 dark:placeholder-slate-400
+           dark:focus:ring-primary-500/40 dark:focus:border-primary-500;
+  }
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-xl font-medium bg-primary-600 text-white
+           hover:bg-primary-700 active:bg-primary-800 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply dark:bg-primary-500 dark:hover:bg-primary-600 dark:active:bg-primary-700;
+  }
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-xl font-medium bg-slate-100 text-slate-700
+           hover:bg-slate-200 active:bg-slate-300 disabled:opacity-50;
+    @apply dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 dark:active:bg-slate-500;
+  }
+  .card {
+    @apply rounded-2xl overflow-hidden;
+    @apply bg-white border border-slate-200 shadow-card;
+    @apply dark:bg-slate-800 dark:border-slate-600 dark:shadow-none;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-pending {
+    @apply badge bg-amber-50 text-amber-700 border border-amber-200;
+    @apply dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700;
+  }
+  .badge-completed {
+    @apply badge bg-emerald-50 text-emerald-700 border border-emerald-200;
+    @apply dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-700;
+  }
+}
